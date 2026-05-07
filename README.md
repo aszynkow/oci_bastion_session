@@ -11,12 +11,20 @@ tunnel to the target port.
 Use it when you need secure access to a private instance behind an OCI Bastion
 without manually managing session creation and SSH command construction.
 
+## Cross-Platform
+
+This is an **OS-agnostic** way to run an OCI Bastion session. The same
+`bastion_login.py` script works on **macOS, Linux, and Windows** with no
+platform-specific changes — only Python 3 and an `ssh` client on `PATH` are
+required. Setup commands for each platform are shown in
+[Virtual Environment](#virtual-environment) below.
+
 ## Virtual Environment
 
 Create the venv, then install the required packages with the venv's Python:
 
 ```sh
-python3 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
