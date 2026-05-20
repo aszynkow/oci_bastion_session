@@ -57,6 +57,18 @@ python bastion_login.py \
   --instance-id <target_instance_ocid>
 ```
 
+Start a stopped OCI compute instance by OCID:
+
+```sh
+python start_instance.py \
+  --profile doci \
+  --region ap-sydney-1 \
+  --instance-id <target_instance_ocid>
+```
+
+The script exits without action if the instance is already `RUNNING`. It also
+accepts `--insatnce-id` as a typo-compatible alias for `--instance-id`.
+
 ## Sample Run
 
 A typical successful run looks like this:
