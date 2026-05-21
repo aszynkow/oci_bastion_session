@@ -496,6 +496,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Create the bastion session and print the SSH command without running it.",
     )
     parser.add_argument(
+        "--force-new-session",
+        action="store_true",
+        help="Skip reusable session lookup and create a new Bastion session.",
+    )
+    parser.add_argument(
         "--ssh-connect-retries",
         type=parse_non_negative_int,
         default=env_non_negative_int("OCI_BASTION_SSH_CONNECT_RETRIES", DEFAULT_SSH_CONNECT_RETRIES),
@@ -539,7 +544,12 @@ def main() -> int:
         args.target_private_ip = resolve_target_private_ip(oci, config, args.instance_id)
 
     client = oci.bastion.BastionClient(config)
-    session_id = find_existing_session(oci, client, args)
+    session_id = None
+    if args.force_new_session:
+        print("Skipping reusable session lookup; creating a new Bastion session.")
+    else:
+        session_id = find_existing_session(oci, client, args)
+
     if session_id is None:
         public_key_path = require_file(args.ssh_public_key, "SSH public key")
         session_id = create_session(oci, client, args, public_key_path)

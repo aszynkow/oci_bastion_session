@@ -202,6 +202,7 @@ also uses Managed SSH sessions.
 | `--bastion-host` | `host.bastion.<region>.oci.oraclecloud.com` | None | Override Bastion SSH host. |
 | `--bastion-ssh-port` | `22` | `OCI_BASTION_SSH_PORT` | Bastion SSH port. |
 | `--no-connect` | `false` | None | Create session and print SSH command without starting the tunnel. |
+| `--force-new-session` | `false` | None | Skip reusable session lookup and always create a new Bastion session. |
 | `--ssh-connect-retries` | `3` | `OCI_BASTION_SSH_CONNECT_RETRIES` | Retry count for quick SSH failures, useful while Bastion propagates the session key. Use `0` to disable. |
 | `--ssh-retry-seconds` | `5` | `OCI_BASTION_SSH_RETRY_SECONDS` | Seconds to wait between SSH retries. |
 
@@ -217,6 +218,11 @@ target private IP, and remote target port. If it finds one, it reuses that
 session and starts SSH with its session OCID instead of creating a duplicate.
 OCI sessions do not store your local port, so the reuse check is based on the
 remote target port, not `--local-port`.
+
+Use `--force-new-session` if you need the script to create a fresh session,
+especially after changing SSH keys. Reusing an older session created with a
+different public key can produce `Permission denied (publickey)` even when your
+current private key is correct.
 
 After the Bastion session becomes `ACTIVE`, OCI can still take a few seconds to
 accept the session public key over SSH. The script retries quick SSH failures by
